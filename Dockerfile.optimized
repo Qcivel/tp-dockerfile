@@ -1,0 +1,26 @@
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# Copiez d'abord uniquement package.json
+COPY app/package.json .
+
+# Installez les dépendances (ce layer sera caché si package.json ne change pas)
+RUN npm install
+
+# Ensuite copiez le reste des fichiers
+COPY app/ .
+
+# Exécutez le build
+RUN npm run build
+
+# Stage de production
+FROM nginx:alpine
+
+# Copiez depuis le stage builder
+COPY --from=builder /app /usr/share/nginx/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+

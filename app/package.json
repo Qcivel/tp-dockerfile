@@ -1,0 +1,8 @@
+{
+  "name": "mon-app",
+  "version": "1.0.0",
+  "description": "Application de démonstration Docker",
+  "scripts": {
+    "build": "echo 'Build terminé !'"
+  }
+}
